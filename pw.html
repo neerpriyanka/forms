@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Forms Icon Menu</title>
+    <style>
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Image as button */
+        .dropbtn {
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .dropbtn:hover {
+            transform: scale(1.1);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 10px 14px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dropdown">
+    <!-- Use a direct image URL -->
+    <img src="https://as2.ftcdn.net/v2/jpg/05/59/85/13/1000_F_559851382_WQ3dqMMyCK4cANIp751kvACknIBpUncR.jpg" 
+         alt="Google Form Icon" 
+         class="dropbtn" 
+         onclick="toggleMenu()">
+
+    <div id="formDropdown" class="dropdown-content">
+        <a href="https://forms.gle/vZBuUhLjVCidRRGbA" target="_blank">Template less than 100</a>
+        <a href="https://forms.gle/GY5jV86nhWPEfEev9" target="_blank">Template greater than 500</a>
+    </div>
+</div>
+
+<script>
+    function toggleMenu() {
+        document.getElementById("formDropdown").classList.toggle("show");
+    }
+
+    // Close menu if clicked outside
+    window.onclick = function(event) {
+        if (!event.target.classList.contains('dropbtn')) {
+            document.querySelectorAll('.dropdown-content').forEach(menu => {
+                menu.classList.remove('show');
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
